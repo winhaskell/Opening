@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon | 敬请期待</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 背景双图轮播层 -->
+  <div class="slideshow">
+    <div class="slide active" style="background-image: url('images/nordic.jpg');"></div>
+    <div class="slide" style="background-image: url('images/japan.jpg');"></div>
+  </div>
+  <!-- 暗色渐变遮罩（保证白色文字清晰） -->
+  <div class="overlay"></div>
+
+  <!-- 核心内容区 -->
+  <main class="container">
+    <span class="tag">NEW JOURNEY · 即将启幕</span>
+    <h1>SOMETHING GREAT IS COMING</h1>
+    <p class="subtitle">我们正在精心打磨每一个细节，全新体验即将上线。</p>
+
+    <!-- 倒计时卡片 -->
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>DAYS / 天</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>HOURS / 时</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>MINS / 分</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>SECS / 秒</small>
+      </div>
+    </div>
+
+    <!-- 底部轮播指示器 -->
+    <div class="slide-indicators">
+      <span class="dot active" onclick="goToSlide(0)">北欧 · Nordic</span>
+      <span class="dot" onclick="goToSlide(1)">日本 · Japan</span>
+    </div>
+  </main>
+
+  <!-- 底部版权与设计者署名 -->
+  <footer>
+    <p>设计者：<a href="http://chenmujun.cn" target="_blank" rel="noopener noreferrer">Alan Chen</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
