@@ -1,13 +1,42 @@
-// 1. 设置目标上线时间（可修改为任意未来日期，格式：YYYY-MM-DDTHH:MM:SS）
-const targetDate = new Date("2027-01-01T00:00:00").getTime();
+// 1. 读取已保存的日期，若无则默认 2027-01-01
+let savedDate = localStorage.getItem("customTargetDate") || "2027-01-01";
+let targetDate = new Date(savedDate + "T00:00:00").getTime();
+document.getElementById("dateInput").value = savedDate;
 
+// 2. 点击按钮设定新的 YYYY-MM-DD 日期
+function setNewDate() {
+  const inputVal = document.getElementById("dateInput").value.trim();
+  const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+  if (!dateRegex.test(inputVal) || isNaN(new Date(inputVal + "T00:00:00").getTime())) {
+    alert("请输入正确的日期格式，例如：2027-05-01");
+    return;
+  }
+
+  localStorage.setItem("customTargetDate", inputVal);
+  targetDate = new Date(inputVal + "T00:00:00").getTime();
+  updateCountdown();
+}
+
+// 3. 倒计时核心刷新逻辑
 function updateCountdown() {
   const now = new Date().getTime();
   const distance = targetDate - now;
+  const countdownEl = document.getElementById("countdown");
 
   if (distance <= 0) {
-    document.getElementById("countdown").innerHTML = "<h2>我们已正式上线！</h2>";
+    countdownEl.innerHTML = "<h2 style='letter-spacing:2px;'>我们已正式上线！</h2>";
     return;
+  }
+
+  // 如果之前显示过“已上线”，重新设定未来日期时恢复四个方块
+  if (!document.getElementById("days")) {
+    countdownEl.innerHTML = `
+      <div class="time-box"><span id="days">00</span><small>DAYS / 天</small></div>
+      <div class="time-box"><span id="hours">00</span><small>HOURS / 时</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>MINS / 分</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>SECS / 秒</small></div>
+    `;
   }
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -24,22 +53,12 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// 2. 北欧 & 日本双图自动轮播（每 6 秒平滑切换一次）
+// 4. 北欧 & 日本双图自动轮播（每 6 秒切换一次）
 const slides = document.querySelectorAll(".slide");
-const dots = document.querySelectorAll(".dot");
 let currentSlide = 0;
 
-function goToSlide(index) {
-  slides[currentSlide].classList.remove("active");
-  dots[currentSlide].classList.remove("active");
-
-  currentSlide = index;
-
-  slides[currentSlide].classList.add("active");
-  dots[currentSlide].classList.add("active");
-}
-
 setInterval(() => {
-  const nextSlide = (currentSlide + 1) % slides.length;
-  goToSlide(nextSlide);
+  slides[currentSlide].classList.remove("active");
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add("active");
 }, 6000);
