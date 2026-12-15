@@ -1,5 +1,5 @@
 // 1. 直接在这里设置最终上线日期（格式：YYYY-MM-DDTHH:MM:SS）
-const targetDate = new Date("2027-01-01T00:00:00").getTime();
+const targetDate = new Date("2026-12-25T00:00:00").getTime();
 
 function updateCountdown() {
   const now = new Date().getTime();
